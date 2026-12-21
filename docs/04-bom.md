@@ -32,3 +32,53 @@ Estimación de componentes para el prototipo completo (**v1**). Los precios son 
 
 - **Electrónica pura (sin gabinete ni perillas)**: ~$41 – $48 USD.
 - **Prototipo completo (con perillas, cables, protoboard y caja básica)**: **$45 – $80 USD** (dependiendo del proveedor y tipo de gabinete).
+
+---
+
+## Lista Exacta para Ir a la Tienda de Electrónica (Valores Individuales)
+
+Si vas a comprar en tienda física (en lugar de pedir kits en línea), pide exactamente estas referencias y cantidades (se sugiere pedir 2–3 pasivos extra por valor):
+
+### 1. Módulos e Integrados
+- **1×** `ESP32-S3-DevKitC-1 N16R8` *(verificar en la etiqueta que sea **N16R8**: 16 MB Flash / 8 MB PSRAM)*.
+- **1×** Módulo códec de audio `WM8960` *(I2S + I2C)*.
+- **1×** Módulo multiplexor `CD74HC4067` (16 canales analógicos).
+- **2×** `MCP23017` en formato **DIP-28** (o módulos I2C) + **2×** bases/zócalos DIP-28.
+- **1×** Optoacoplador `6N138` (DIP-8) + **1×** base DIP-8.
+
+### 2. Controles y Conectores
+- **4×** Faders deslizantes `B10K` (10 kΩ lineal, 45 mm) + **4×** capuchones.
+- **3×** Potenciómetros rotativos `B10K` (10 kΩ lineal) + **3×** perillas.
+- **1×** Encoder rotativo `EC11` con pulsador (5 pines) + **1×** perilla.
+- **11×** Pulsadores táctiles (*tact switch* 4 pines) + capuchones.
+- **1×** Switch `SPDT` 2 posiciones ON-ON (`STEREO/MONO`).
+- **2×** Jacks hembra `3.5 mm TRS` estéreo de panel (`MIC IN` y `PHONES`).
+- **2×** Jacks hembra `6.35 mm TS` mono de panel (`LINE OUT L/MONO` y `R`).
+- **1×** Conector `DIN-5` hembra 180° de panel (`MIDI IN`).
+- **1×** Micrófono electret `3.5 mm TRS` (compatible *plug-in power*; **no** TRRS de celular sin adaptador).
+
+### 3. Diodos y LEDs
+- **1×** Diodo `1N4148` (protección MIDI).
+- **2×** Diodos Schottky `1N5819` (ORing USB / batería).
+- **11×** LEDs 3 mm o 5 mm (efectos, escenas y modos).
+- **1×** LED **Rojo** 3 mm o 5 mm (`PEAK`).
+
+### 4. Resistencias (1/4 W — pedir valores exactos)
+- **4×** `220 Ω` (MIDI IN pin 4 + repuesto).
+- **15×** `330 Ω` (11 LEDs + 1 LED `PEAK` + repuesto).
+- **4×** `1 kΩ` (pull-up `6N138` pin 6 a 3.3 V + filtro RF entrada mic).
+- **3×** `2.2 kΩ` (polarización `MICBIAS` del micrófono electret).
+- **5×** `4.7 kΩ` (`6N138` pin 7 a GND + pull-ups I2C opcionales si el WM8960 no los trae).
+- **5×** `10 kΩ` (divisor opcional de batería en `C7` / pull-ups encoder).
+
+### 5. Condensadores
+- **10×** `100 nF` (`104`) cerámicos (desacoplo de chips + filtro `SIG` en `GPIO 1`).
+- **3×** `4.7 µF` (≥ 10 V, acople AC micrófono a `LINPUT1`).
+- **5×** `10 µF` (≥ 16 V, desacoplo `MICBIAS` y alimentación).
+- **3×** `47 µF` (≥ 16 V, filtro principal de 5 V / 3.3 V).
+
+### 6. Alimentación y Prototipado
+- **1×** Portapilas `4× AA` (o módulo `18650 + Boost 5 V`) + switch `POWER`.
+- **2×** Protoboards de 830 puntos *(el ESP32-S3 DevKitC-1 es ancho y requiere espacio a ambos lados)*.
+- Cables Dupont (`M-M`, `M-H`, `H-H`), **1–2 m de cable apantallado de audio** para los jacks y baquelita perforada para el montaje definitivo.
+
