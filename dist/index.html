@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice Transformer · Estación vocal</title><link rel="stylesheet" href="./panel.css"></head><body>
+<main><section class="toolbar" aria-label="Conexiones"><button id="mic">Activar micrófono</button><label>Entrada <select id="source"><option value="">Predeterminada</option></select></label><button id="demo">Probar voz demo</button><button id="monitor" aria-pressed="false">Monitoreo apagado</button><button id="midi">Conectar MIDI</button><select id="midi-in" aria-label="Puerto MIDI" disabled><option value="">Sin entrada</option></select></section>
+<div class="rack"><section class="device" id="device" aria-label="Panel del transformador vocal">
+<header><h1>VOICE TRANSFORMER</h1><strong>VT<span>·</span>WEB</strong></header>
+<div id="volume" class="slot" data-knob data-name="VOLUME" data-max="100" data-initial="55"></div>
+<div id="sens" class="slot" data-knob data-name="MIC SENS" data-max="100" data-initial="35"></div>
+<div class="slot peak"><span>PEAK</span><i id="peak" aria-hidden="true"></i><meter id="meter" aria-label="Nivel de entrada" min="0" max="1" value="0"></meter></div>
+<div id="key" class="slot" data-knob data-name="KEY" data-max="11" data-initial="0"></div>
+<div class="mem-label">MEMORY / EFFECT VARIATION</div>
+<button class="fx robot" data-fx="robot" aria-pressed="false">ROBOT</button><button class="fx mega" data-fx="mega" aria-pressed="false">MEGAPHONE</button>
+<div class="scenes"><button data-scene="0" aria-pressed="false">1</button><button data-scene="1" aria-pressed="false">2</button><button data-scene="2" aria-pressed="false">3</button><button data-scene="3" aria-pressed="false">4</button></div>
+<button class="manual" id="manual" aria-pressed="true">MANUAL</button><button class="bypass" data-fx="bypass" aria-pressed="false">BYPASS</button>
+<div id="pitch" class="slot slider" data-slider data-name="PITCH" data-min="-12" data-max="12" data-initial="0"><small>+OCT</small><small>−OCT</small></div>
+<div id="formant" class="slot slider" data-slider data-name="FORMANT" data-min="-10" data-max="10" data-initial="0"><small>+10</small><small>−10</small></div>
+<button class="fx round voc" data-fx="voc" aria-pressed="false">VOCODER</button><button class="fx round harm" data-fx="harm" aria-pressed="false">HARMONY</button>
+<div id="auto" class="slot" data-knob data-name="AUTO PITCH" data-max="100" data-initial="0"></div>
+<div id="balance" class="slot slider" data-slider data-name="BALANCE" data-min="0" data-max="100" data-initial="100"><small>EFFECT</small><small>NORMAL</small></div>
+<div id="reverb" class="slot slider" data-slider data-name="REVERB" data-min="0" data-max="100" data-initial="0"><small>MAX</small><small>OFF</small></div>
+</section></div>
+<div class="readout"><output id="status" role="status">Preparando motor de audio…</output><output id="mode" role="status">MANUAL · PROCESAMIENTO LOCAL</output></div>
+<details><summary>Variaciones, memorias y ajustes</summary><div class="settings">
+<label>Efecto <select id="target"><option value="robot">Robot</option><option value="mega">Megaphone</option><option value="voc">Vocoder</option><option value="harm">Harmony</option><option value="space">Reverb / Delay</option></select></label>
+<label>Variación <select id="variation"></select></label><label>Banco <select id="bank"><option value="0">1–4</option><option value="4">5–8</option></select></label><button id="store" aria-pressed="false">Guardar en memoria…</button>
+<label>Delay BPM <input id="bpm" type="number" value="120" min="40" max="240"></label><label>Soltar MIDI <button id="panic">Todas las notas OFF</button></label>
+</div><p>Mantén un botón de efecto y pulsa 1–4 para elegir su variación. Puedes usar también los selectores. Para guardar, mantén 1–4 o pulsa «Guardar en memoria…» y elige un botón.</p></details>
+<footer>Emulación independiente, no afiliada con Roland. Recomendado: audífonos y Chrome/Chromium. La señal del micrófono se queda en tu navegador.</footer>
+</main><script type="module" src="./app.js"></script></body></html>
